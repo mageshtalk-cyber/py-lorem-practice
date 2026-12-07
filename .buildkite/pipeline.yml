@@ -31,11 +31,3 @@ steps:
          propagate-uid-gid: true
          environment:
            - PYTHONDONTWRITEBYTECODE = 1
-
- - label: ":package: download artifact"
-   key: download
-   depends_on: paragraph
-   command: |
-     rm -f result1.txt
-     buildkite-agent artifacts download result1.txt .
-     cat result1.txt
