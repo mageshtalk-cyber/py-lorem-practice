@@ -14,3 +14,17 @@ steps:
           propagate-uid-gid: true
           environment:
            - PYTHONDONTWRITEBYTECODE=1
+
+steps:
+  - label: ":python: paragraph"
+    command: |
+      python -c "import loremipsum; print(loremipsum.paragraph(max_char=100))" > result1.txt
+      cat result1.txt
+      buildkite-agent annotate --style success --context paragraph < result1.txt
+    plugins:
+     - docker#v5.14.0:
+         image: "python:3:13"
+         mount-buildkite-agent: true
+         propagate-uid-gid: true
+         environment:
+           - PYTHONDONTWRITEBYTECODE = 1
