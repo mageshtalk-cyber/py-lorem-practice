@@ -22,7 +22,7 @@ steps:
     command: |
       python -c "import loremipsum; print(loremipsum.paragraph(max_char=100))" > result1.txt
       cat result1.txt
-      buildkite-agent annotate --style success --context sentence < result1.txt
+      buildkite-agent annotate --style success --context paragraph < result1.txt
     artifact_paths: "result1.txt"
     plugins:
      - docker#v5.14.0:
@@ -37,5 +37,5 @@ steps:
     depends_on: paragraph
     command: |
      rm -f result1.txt
-     buildkite-agent artifacts download result1.txt .
+     buildkite-agent artifact download result1.txt .
      cat result1.txt
