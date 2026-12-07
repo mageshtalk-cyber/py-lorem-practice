@@ -3,6 +3,7 @@ agents:
 
 steps:
   - label: ":python: sentence"
+    key: sentence
     command: |
       python -c "import loremipsum; print(loremipsum.sentence(max_char=20))" > result.txt
       cat result.txt
@@ -16,6 +17,8 @@ steps:
            - PYTHONDONTWRITEBYTECODE=1
 
   - label: ":python: paragraph"
+    key: paragraph
+    depends_on: sentence
     command: |
       python -c "import loremipsum; print(loremipsum.paragraph(max_char=100))" > result1.txt
       cat result1.txt
