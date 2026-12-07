@@ -32,7 +32,7 @@ steps:
          environment:
            - PYTHONDONTWRITEBYTECODE = 1
 
- - label: ":artifacts: download"
+ - label: ":package: download artifact"
    key: download
    depends_on: paragraph
    command: |
