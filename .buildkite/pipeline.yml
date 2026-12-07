@@ -25,7 +25,7 @@ steps:
       buildkite-agent annotate --style success --context paragraph < result1.txt
     plugins:
      - docker#v5.14.0:
-         image: "python:3:13"
+         image: "python:3.13"
          mount-buildkite-agent: true
          propagate-uid-gid: true
          environment:
