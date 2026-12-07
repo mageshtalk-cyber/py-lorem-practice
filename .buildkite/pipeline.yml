@@ -10,3 +10,4 @@ steps:
     plugins:
       - docker#v5.14.0:
           image: "python:3.13"
+          propagate.uid.gid: true
