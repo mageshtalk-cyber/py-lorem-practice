@@ -45,4 +45,4 @@ steps:
     depends_on: paragraph
     env:
       MY_NAME: "Magesh"
-    command: ehco "Hello $$MY_NAME"
+    command: echo "Hello $$MY_NAME"
