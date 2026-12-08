@@ -35,6 +35,15 @@ steps:
   - label: ":package: download artifact"
     key: download
     depends_on: paragraph
+
+  - label: ":wave: hello"
+    key: Hello
+    depends_on: paragraph
+    env:
+      MY_NAME: "Magesh"
+    command: echo "Hello $$MY_NAME"
+      
+      
     command: |
      rm -f result1.txt
      buildkite-agent artifact download result1.txt .
