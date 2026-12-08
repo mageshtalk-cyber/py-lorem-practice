@@ -46,3 +46,12 @@ steps:
     env:
       MY_NAME: "Magesh"
     command: echo "Hello $$MY_NAME"
+    
+  - label: ":lock: agent sees it"
+    command: echo "agent sees [$$APP_USER]"
+
+  - label: ":whale: container sees it"
+    command: echo "container sees [$$APP_USER]"
+    plugins:
+      - docker#v5.14.0:
+          image: "ubuntu"
